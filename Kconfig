@@ -1,10 +1,12 @@
 # Copyright (c) 2025
 # SPDX-License-Identifier: MIT
 
+DT_CHOSEN_CLEAVE_MGMT_UART := cleave,mgmt-uart
+
 config CLEAVE_MGMT
     bool "CLEAVE HHJP management port (BT profiles, layer monitor, version)"
     depends on ZMK_BLE && UART_INTERRUPT_DRIVEN
-    depends on $(dt_chosen_enabled,cleave,mgmt-uart)
+    depends on $(dt_chosen_enabled,$(DT_CHOSEN_CLEAVE_MGMT_UART))
     help
       Adds a dedicated USB serial port used by tools/bt-profiles to show
       and clear Bluetooth profiles, follow the active layer, report the

@@ -227,7 +227,7 @@ body.pip .nopip { display: none; }
       <div id="devbox">
         <div id="devName" hidden></div>
         <div id="status">未接続</div>
-        <div id="logbadge">ログポート: 未接続</div>
+        <div id="logbadge">管理ポート: 未接続</div>
       </div>
       <button id="btnConnect" class="primary">キーボードに接続</button>
       <button id="btnDemo">デモで試す</button>
@@ -244,7 +244,7 @@ body.pip .nopip { display: none; }
     <div class="conn">
       <button id="btnVj" class="vjbtn" hidden title="クリックで動かせる CLEAVE HHJP を出します（デモ中のみ）">⌨ 仮想キーボード起動</button>
       <span id="hdrMsg" hidden></span>
-      <button id="btnLog" title="BTプロファイルとレイヤ監視に使う、ログ用のシリアルポートに接続します">ログポートに接続</button>
+      <button id="btnLog" title="BTプロファイル・レイヤ監視・版の確認に使う、管理用のシリアルポートに接続します">管理ポートに接続</button>
       <button id="btnExport" title="全レイヤーのキー割当を .keymap 形式で保存します（書き込んでいない変更も含む）">エクスポート</button>
       <button id="btnImport" title=".keymap から全レイヤーのキー割当を読み込みます（書き込んでいない変更として入ります）">インポート</button>
       <input type="file" id="fileAll" accept=".keymap,.dtsi,.txt" hidden>
@@ -264,7 +264,7 @@ body.pip .nopip { display: none; }
     <li><b>レイヤ監視</b>: 今効いているレイヤーの割り当てを表示します。小窓にして、他のアプリの上に浮かせられます。</li>
   </ul>
   <p>キー割当の変更は右上の「書込」でまとめてキーボードに書き込みます。「エクスポート」「インポート」で、全体を .keymap 形式で保存・読み込みできます。<br>キーボードが手元にない場合は「デモで試す」で、模擬キーボードを相手に一通りの操作を試せます。</p>
-  <p>BT とレイヤ監視には、確認用ファームウェア <code>cleave_hhjp_left-btinfo</code> のログ用ポートへの接続が必要です（接続後に「ログポートに接続」）。キー割当は通常の左手用ファームウェアでも使えます（ZMK Studio 対応ビルド）。</p>
+  <p>USB ケーブル1本で、ZMK Studio 用と管理用（BT・レイヤ監視・版の確認）の2つのシリアルポートが見えます。初回は「キーボードに接続」でどちらかを選び、BT・レイヤ監視を使うときは「管理ポートに接続」でもう一方を選びます。2回目からは「キーボードに接続」だけで両方に自動でつながります。</p>
   <p id="introFw"></p>
   <p>GitHub リポジトリ: <a href="https://github.com/OogamiZin/KeyBord.CLEAVE-HHJP-VerOGM" target="_blank" rel="noopener">OogamiZin/KeyBord.CLEAVE-HHJP-VerOGM</a> ・ <a href="../keymap-editor/">キーマップ編集ツール（.keymap の作成）</a></p>
 </div>
@@ -401,14 +401,14 @@ body.pip .nopip { display: none; }
       <span id="btToast" class="toast"></span>
       <span class="kacts"><button id="bDump">今すぐ再読込</button><button id="bAll">全プロファイルを解除</button><button id="bCopy">結果をテキストでコピー</button></span>
     </div>
-    <div id="btNeed" class="panel" hidden>ログ用のポートが未接続です。右上の「ログポートに接続」から、もう一方のシリアルポート（確認用ファームウェア <code>cleave_hhjp_left-btinfo</code>）を選んでください。</div>
+    <div id="btNeed" class="panel" hidden>管理ポートが未接続です。右上の「管理ポートに接続」を押し、キー割当で選んだのとは別のシリアルポートを選んでください（初回のみ。2回目からは自動でつながります）。</div>
     <div class="panel">
       <div class="bthead">
         <div>デバイス名<b id="hName">—</b></div>
         <div>キーボード自身のアドレス<b id="hId">—</b></div>
         <div>最終更新<b id="hTime">—</b></div>
       </div>
-      <div class="slots" id="slots"><p class="hint">ログポートに接続すると、約10秒ごと（プロファイル切り替え時は即時）に更新されます。</p></div>
+      <div class="slots" id="slots"><p class="hint">管理ポートに接続すると表示します。約10秒ごと（プロファイル切り替え時は即時）に更新されます。</p></div>
     </div>
     <div class="panel">
       <h2>プロファイル外の登録（bond）</h2>
@@ -438,7 +438,7 @@ body.pip .nopip { display: none; }
         <div id="dboard" class="board"></div>
         <div id="dTrig" hidden></div>
         <details id="legendBox" hidden><summary>専用キー・マクロの説明</summary><dl id="legend"></dl></details>
-        <p class="hint nopip">キーの左上の青い文字は、Shift を押しながら打つと出る文字です（JIS 配列）。薄い表示は、下のレイヤーの割り当てがそのまま効いているキーです。レイヤーへの追従には、ログポート（確認用ファームウェア）への接続が必要です。未接続のときはレイヤー名を押して手動で切り替えます。</p>
+        <p class="hint nopip">キーの左上の青い文字は、Shift を押しながら打つと出る文字です（JIS 配列）。薄い表示は、下のレイヤーの割り当てがそのまま効いているキーです。レイヤーへの追従には、管理ポートへの接続が必要です。未接続のときはレイヤー名を押して手動で切り替えます。</p>
       </div>
     </div>
   </div>
@@ -754,7 +754,7 @@ function insertSrc(s){const ta=$('mSrc');const a=ta.selectionStart??ta.value.len
 const comboName=()=>{const mods=[['miCtl','LC'],['miSft','LS'],['miAlt','LA'],['miGui','LG']].filter(([id])=>$(id).checked).map(x=>x[1]);const k=parseKey($('miKey').value);return k?wrapMods(mods,k):null};
 const macroTok=k=>{let m,name=k,mods=[];while((m=/^(LC|LS|LA|LG|RC|RS|RA|RG)\((.*)\)$/.exec(name))){mods.push(MODF.find(x=>x[0]===m[1])[3].replace('LCTRL','LCTL').replace('LSHFT','LSFT').replace('RCTRL','RCTL').replace('RSHFT','RSFT'));name=m[2]}return [...mods,name].join('+')};
 
-/* ================= ログポート（BT・レイヤー） ================= */
+/* ================= 管理ポート（BT・レイヤー・版） ================= */
 let LOG=null,LAST=null,CUR=null,RAW=[];
 const typeJ=t=>({public:'公開アドレス',random:'ランダムアドレス'}[t]||t);
 const splitAddr=s=>{const m=/^(\S+)\s*\(([^)]+)\)/.exec(s||'');return m?{a:m[1],t:typeJ(m[2])}:{a:s||'',t:''}};
@@ -770,26 +770,42 @@ function logLine(l){RAW.push(l);if(RAW.length>300)RAW.shift();if(tab==='bt')$('r
     case 'ACK':{const r=f[3];toast('btToast','キーボード応答: '+f[2]+' → '+(r==='0'?'完了':'エラー '+r)+(f[2].startsWith('clear')&&r==='0'?'。PC/スマホ側のBluetooth設定からも削除してください':''),r==='0');break}
     case 'END':if(CUR){CUR.time=new Date();LAST=CUR;CUR=null;if(tab==='bt')renderBt()}break;
   }}
-const logBadge=()=>{const b=$('logbadge');b.textContent='ログポート: '+(LOG?(LOG.demo?'デモ':'接続中'):'未接続');b.classList.toggle('on',!!LOG);$('btnLog').textContent=LOG?'ログポート切断':'ログポートに接続';$('btNeed').hidden=!!LOG};
+const logBadge=()=>{const b=$('logbadge');b.textContent='管理ポート: '+(LOG?(LOG.demo?'デモ':'接続中'):'未接続');b.classList.toggle('on',!!LOG);$('btnLog').textContent=LOG?'管理ポート切断':'管理ポートに接続';$('btNeed').hidden=!!LOG};
+/* 管理ポート: 開いて読み続ける（port は開いていない状態で渡す） */
+async function logOpen(port){
+  try{await port.open({baudRate:115200})}catch(e){hdr('管理ポートを開けませんでした（他のアプリで使用中かもしれません）: '+e.message,false);return false}
+  LOG={port,demo:false};logBadge();const t0=Date.now();
+  setTimeout(()=>{if(LOG&&LOG.port===port&&(!LAST||LAST.time<t0))hdr('管理ポートからデータが届きません。ファームウェアが古いか、別のポートの可能性があります（「ファーム更新」で最新にしてください）',false)},6000);
+  const dec=new TextDecoderStream();const closed=port.readable.pipeTo(dec.writable).catch(()=>{});const rd=dec.readable.getReader();LOG.reader=rd;let buf='';
+  setTimeout(()=>logSend('dump',true),300);
+  (async()=>{try{while(true){const {value,done}=await rd.read();if(done)break;buf+=value;let k;while((k=buf.indexOf('\n'))>=0){logLine(buf.slice(0,k).replace(/\r$/,''));buf=buf.slice(k+1)}}}catch(e){}
+    try{rd.releaseLock()}catch(e){}await closed;try{await port.close()}catch(e){}if(LOG&&LOG.port===port){LOG=null;logBadge();if(tab==='bt')renderBt();if(tab==='disp')renderDisp()}})();
+  return true}
+/* ポートを短時間開いて、管理ポートかどうか確かめる（確かめた後は閉じる） */
+async function probeMgmt(port){
+  try{await port.open({baudRate:115200})}catch(e){return false}
+  let ok=false;const dec=new TextDecoderStream();const closed=port.readable.pipeTo(dec.writable).catch(()=>{});const rd=dec.readable.getReader();
+  try{const w=port.writable.getWriter();await w.write(new TextEncoder().encode('\nBTCMD dump\n'));w.releaseLock()}catch(e){}
+  const end=Date.now()+1500;let buf='';
+  try{while(Date.now()<end&&!ok){const r=await Promise.race([rd.read(),sleep(end-Date.now()).then(()=>({timeout:true}))]);if(r.timeout||r.done)break;buf+=r.value;if(buf.includes('BTPROF|'))ok=true}}catch(e){}
+  try{await rd.cancel()}catch(e){}try{rd.releaseLock()}catch(e){}await closed;try{await port.close()}catch(e){}return ok}
 async function logConnect(){
   if(LOG){logClose();return}
   if(!('serial' in navigator)){hdr('このブラウザは Web Serial に対応していません',false);return}
-  let port;try{port=await navigator.serial.requestPort();await port.open({baudRate:115200})}catch(e){hdr('ログポートに接続できませんでした: '+e.message,false);return}
-  LOG={port,demo:false};logBadge();const t0=Date.now();setTimeout(()=>{if(LOG&&!LOG.demo&&(!LAST||LAST.time<t0))hdr('ログポートからデータが届きません。Studio用のポートを選んでいる可能性があります',false)},15000);
-  const dec=new TextDecoderStream();const closed=port.readable.pipeTo(dec.writable).catch(()=>{});const rd=dec.readable.getReader();LOG.reader=rd;let buf='';
-  try{while(true){const {value,done}=await rd.read();if(done)break;buf+=value;let k;while((k=buf.indexOf('\n'))>=0){logLine(buf.slice(0,k).replace(/\r$/,''));buf=buf.slice(k+1)}}}catch(e){}
-  try{rd.releaseLock()}catch(e){}await closed;try{await port.close()}catch(e){}LOG=null;logBadge();
+  let port;try{port=await navigator.serial.requestPort()}catch(e){return}
+  if(S&&S.port===port){hdr('それは ZMK Studio 用のポートです。もう一方のポートを選んでください',false);return}
+  if(await logOpen(port))hdr('管理ポートに接続しました',true);
 }
 function logClose(){if(!LOG)return;if(LOG.demo){LOG.stop();LOG=null;logBadge();return}try{LOG.reader.cancel()}catch(e){}}
-async function logSend(cmd){if(!LOG){toast('btToast','ログポートが未接続です',false);return}if(LOG.demo){LOG.cmd(cmd);return}
-  const w=LOG.port.writable.getWriter();try{await w.write(new TextEncoder().encode('BTCMD '+cmd+'\n'));toast('btToast','送信: '+cmd)}catch(e){toast('btToast','送信できませんでした: '+e.message,false)}finally{w.releaseLock()}}
+async function logSend(cmd,quiet){if(!LOG){toast('btToast','管理ポートが未接続です',false);return}if(LOG.demo){LOG.cmd(cmd);return}
+  const w=LOG.port.writable.getWriter();try{await w.write(new TextEncoder().encode('\nBTCMD '+cmd+'\n'));if(!quiet)toast('btToast','送信: '+cmd)}catch(e){toast('btToast','送信できませんでした: '+e.message,false)}finally{w.releaseLock()}}
 let armed=null;
 function arm(b,label,confirmText,cmd){if(armed&&armed.b!==b){armed.b.textContent=armed.label;armed.b.classList.remove('arm')}
   if(armed&&armed.b===b){armed=null;b.classList.remove('arm');b.textContent=label;logSend(cmd);return}
   armed={b,label};b.textContent=confirmText;b.classList.add('arm');setTimeout(()=>{if(armed&&armed.b===b){armed=null;b.textContent=label;b.classList.remove('arm')}},5000)}
 function renderBt(){
   logBadge();$('raw').textContent=RAW.join('\n');['bDump','bAll'].forEach(id=>$(id).disabled=!LOG);$('bCopy').disabled=!LAST;
-  if(!LAST){$('slots').innerHTML='<p class="hint">ログポートに接続すると、約10秒ごと（プロファイル切り替え時は即時）に更新されます。</p>';$('bonds').textContent='—';['hName','hId','hTime'].forEach(id=>$(id).textContent='—');return}
+  if(!LAST){$('slots').innerHTML='<p class="hint">管理ポートに接続すると表示します。約10秒ごと（プロファイル切り替え時は即時）に更新されます。</p>';$('bonds').textContent='—';['hName','hId','hTime'].forEach(id=>$(id).textContent='—');return}
   $('hName').textContent=LAST.name||'—';$('hId').textContent=LAST.ids.map(x=>{const s=splitAddr(x);return s.a+'（'+s.t+'）'}).join(' / ')||'—';$('hTime').textContent=LAST.time.toLocaleTimeString('ja-JP');
   const box=$('slots');box.textContent='';
   LAST.profiles.forEach(p=>{const d=document.createElement('div');d.className='slot'+(p.bonded?'':' empty')+(p.active?' active':'');
@@ -807,7 +823,7 @@ function renderDisp(){
   if(!S)return;const li=Math.min(G.disp,S.layers.length-1);const trig=G.trig==='d';
   const g=groupOf(li);$('dLayer').innerHTML='レイヤー '+li+'<span class="lbadge '+g.g+'">'+esc(S.layers[li].name||'')+'</span>';
   $('dChips').innerHTML=chipsHTML(li,{live:G.live,trig});
-  $('dStatus').textContent=LOG?(G.live!=null?'キーボードのレイヤーに追従しています（今: '+G.live+'）':'レイヤーの通知を待っています…'):'ログポート未接続：レイヤー名を押して手動で切り替えます';
+  $('dStatus').textContent=LOG?(G.live!=null?'キーボードのレイヤーに追従しています（今: '+G.live+'）':'レイヤーの通知を待っています…'):'管理ポート未接続：レイヤー名を押して手動で切り替えます';
   $('dTrig').hidden=!trig;if(trig){renderTrig('dTrig','dboard');$('legendBox').hidden=true;return}
   paint($('dboard'),li,{get:i=>S.layers[li].bindings[i]});
   const seen=new Map();S.layers[li].bindings.forEach(b=>{const kd=kindOf(b);if(['kp','trans','none'].includes(kd))return;const ds=describe(b);if(!ds)return;const t=toText(b);if(!seen.has(t))seen.set(t,ds)});
@@ -840,18 +856,40 @@ async function loadAll(){
 function uiConnected(on){$('btnConnect').hidden=on;$('btnDemo').hidden=on;$('btnClose').hidden=!on;$('hdrRow2').hidden=!on;$('modes2').hidden=!on;$('intro').hidden=on;$('btnVj').hidden=!(on&&S&&S.demo);
   $('devName').hidden=!on;$('devName').textContent=on&&S?S.name:'';$('status').textContent=on?(S.demo?'デモ中（架空のキーボード）':'接続中 · '+S.layers.length+'レイヤー'):'未接続';
   if(!on)['keys','macro','bt','disp'].forEach(id=>$(id).hidden=true);else showTab(tab)}
-async function connectReal(){
-  if(!('serial' in navigator)){hdr('このブラウザは Web Serial に対応していません。Chrome か Edge で開いてください（デモは使えます）',false);return}
-  let t;try{t=await serial_connect()}catch(e){hdr('接続できませんでした: '+e.message,false);return}
+/* ZMK Studio 用ポート: ts-client の serial.connect と同じ形の transport を、選んだポートから作る */
+async function studioTransport(port){
+  await port.open({baudRate:12500});const ac=new AbortController();const info=port.getInfo();
+  const cb=async()=>{ac.signal.removeEventListener('abort',cb);try{await port.writable?.close()}catch(e){}try{await port.readable?.cancel()}catch(e){}try{await port.close()}catch(e){}};
+  ac.signal.addEventListener('abort',cb);return{label:(info.usbVendorId||'')+':'+(info.usbProductId||''),abortController:ac,readable:port.readable,writable:port.writable}}
+/* Studio として応答すれば接続を返す。応答しなければ閉じて null */
+async function probeStudio(port){
+  let t;try{t=await studioTransport(port)}catch(e){return null}
   const conn=create_rpc_connection(t,{signal:t.abortController.signal});
-  S={raw:req=>call_rpc(conn,req),close:()=>t.abortController.abort(),demo:false};
-  (async()=>{const rd=conn.notification_readable.getReader();try{while(true){const {value,done}=await rd.read();if(done)break;onNotify(value)}}catch(e){}})();
-  $('status').textContent='読み込み中…';
-  try{await loadAll()}catch(e){hdr(e.message==='timeout'?'応答がありません。ログ用のポートを選んでいる可能性があります。もう一方のポートを選んでください':'読み込みエラー: '+e.message,false);try{S.close()}catch(_){}S=null;$('status').textContent='未接続';return}
-  G.cur=0;G.sel=0;G.disp=0;uiConnected(true);hdr('接続しました。BT とレイヤ監視は「ログポートに接続」から',true);
+  try{await withTimeout(call_rpc(conn,{core:{getLockState:true}}),1500);return{t,conn,port}}catch(e){if(e&&e.condition!=null)return{t,conn,port};t.abortController.abort();await sleep(150);return null}}
+let busy=false;
+async function connectReal(){
+  if(busy)return;
+  if(!('serial' in navigator)){hdr('このブラウザは Web Serial に対応していません。Chrome か Edge で開いてください（デモは使えます）',false);return}
+  busy=true;$('btnConnect').disabled=true;$('status').textContent='接続先を探しています…';
+  try{
+    let st=null,mgmtPort=null;const granted=await navigator.serial.getPorts();
+    for(const p of granted){st=await probeStudio(p);if(st)break}
+    if(!st){$('status').textContent='ポートを選んでください';let p;try{p=await navigator.serial.requestPort()}catch(e){$('status').textContent='未接続';return}
+      st=await probeStudio(p);
+      if(!st){if(await probeMgmt(p)){hdr('選んだのは管理ポートでした。もう一度「キーボードに接続」を押し、もう一方のポートを選んでください',false)}else hdr('キーボードが応答しません。ZMK Studio 対応のファームウェアか確かめてください',false);$('status').textContent='未接続';return}}
+    S={raw:req=>call_rpc(st.conn,req),close:()=>st.t.abortController.abort(),demo:false,port:st.port};
+    (async()=>{const rd=st.conn.notification_readable.getReader();try{while(true){const {value,done}=await rd.read();if(done)break;onNotify(value)}}catch(e){}})();
+    $('status').textContent='読み込み中…';
+    try{await loadAll()}catch(e){hdr('読み込みエラー: '+e.message,false);try{S.close()}catch(_){}S=null;$('status').textContent='未接続';return}
+    G.cur=0;G.sel=0;G.disp=0;uiConnected(true);
+    if(!LOG){for(const p of (await navigator.serial.getPorts())){if(p===st.port)continue;if(await probeMgmt(p)){mgmtPort=p;break}}}
+    if(mgmtPort&&await logOpen(mgmtPort))hdr('接続しました（キー割当・BT・レイヤ監視）',true);
+    else if(!LOG)hdr('キー割当に接続しました。BT とレイヤ監視を使うには「管理ポートに接続」を押し、もう一方のポートを選んでください（初回のみ）',true);
+    else hdr('接続しました',true);
+  }finally{busy=false;$('btnConnect').disabled=false}
 }
 async function disconnect(){if(S&&S.pend.size&&!await confirmDlg('接続解除','書き込んでいない変更が '+S.pend.size+' 件あります。捨てて接続を切りますか？','捨てて切断'))return;
-  try{S&&S.close()}catch(e){}if(S&&S.demo)logClose();S=null;G.live=null;vjClose();uiConnected(false);hdr('')}
+  try{S&&S.close()}catch(e){}logClose();S=null;G.live=null;vjClose();uiConnected(false);hdr('')}
 
 /* ================= 書込・変更破棄・初期設定 ================= */
 async function writeAll(){
@@ -887,12 +925,12 @@ function fwBadge(){const b=$('btnFw');const upd=!!(FWL&&G.fw&&G.fw!=='unknown'&&
 function bootKeys(){if(!S)return '';const out=[];S.layers.forEach((l,li)=>l.bindings.forEach((b,pos)=>{if(kindOf(b)==='bootloader')out.push((l.name||li)+' の '+PN[pos]+'（'+(posName(pos).startsWith('左')?'左手':'右手')+'）')}));return out.join('、')}
 function fwSelected(){if(fwLocal)return{local:true,file:fwLocal.name,label:'手元のファイル: '+fwLocal.name,side:'any',size:fwLocal.size};const f=FWL&&FWL.files.find(x=>x.key===$('fwSel').value);return f||null}
 function fwRender(){const f=fwSelected();const side=f?f.side:'left';
-  $('fwCur').textContent=LOG?(LOG.demo?'デモ':(G.fw||'確認中…（ログポートの通知待ち）')):'不明（確認用ファームウェアのログポートに接続すると表示）';
+  $('fwCur').textContent=LOG?(LOG.demo?'デモ':(G.fw||'確認中…（管理ポートの通知待ち）')):'不明（管理ポートに接続すると表示）';
   $('fwNew').textContent=FWL?FWL.short+'（'+fwDate(FWL.published)+'）':'取得できません（GitHub Pages の firmware/latest.json）';
-  const bk=bootKeys();$('fwHow').textContent=(side==='left'&&LOG&&!LOG.demo?'左手はこのボタンで自動的に書き込みモードになります。':'')+'手動では、XIAO のリセットボタンを素早く2回押すか、'+(bk?bk+' の':'')+' &bootloader キーを押します（押したキーがある側が書き込みモードになります）。';
+  const bk=bootKeys();$('fwHow').textContent=(side==='left'&&LOG&&!LOG.demo?'左手はこのボタンで自動的に書き込みモードになります（管理ポート接続中）。':'')+'手動では、XIAO のリセットボタンを素早く2回押すか、'+(bk?bk+' の':'')+' &bootloader キーを押します（押したキーがある側が書き込みモードになります）。';
   $('fwStart').textContent=side==='left'&&LOG?'更新を始める（左手を書き込みモードに）':'更新を始める';$('fwPick').disabled=!f;$('fwSave').disabled=!f||f.local;fwBadge()}
 async function fwOpen(){await fwLatest();$('fwSel').innerHTML=(FWL?FWL.files.map(f=>'<option value="'+esc(f.key)+'">'+esc(f.label)+'（'+Math.round(f.size/1024)+' KB）</option>').join(''):'');
-  const pref=LOG&&!LOG.demo?'left-btinfo':'left';if(FWL&&FWL.files.some(f=>f.key===pref))$('fwSel').value=pref;fwLocal=null;$('fwMsg').textContent='';fwRender();$('dlgFw').showModal()}
+  const pref='left';if(FWL&&FWL.files.some(f=>f.key===pref))$('fwSel').value=pref;fwLocal=null;$('fwMsg').textContent='';fwRender();$('dlgFw').showModal()}
 async function fwBytes(f){if(f.local)return new Uint8Array(await fwLocal.arrayBuffer());const r=await fetch('../../firmware/'+f.file,{cache:'no-store'});if(!r.ok)throw new Error('ファームウェアを取得できませんでした（'+r.status+'）');const buf=new Uint8Array(await r.arrayBuffer());
   if(f.sha256&&crypto.subtle){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h!==f.sha256)throw new Error('ダウンロードしたファイルが壊れています（ハッシュ不一致）')}return buf}
 async function fwStart(){const f=fwSelected();if(!f)return;if(f.side==='left'&&LOG&&!LOG.demo){await logSend('boot');$('fwMsg').textContent='左手を書き込みモードにしました。XIAO-SENSE などのドライブが現れたら「ドライブを選んで書き込む」を押してください。';return}
@@ -904,10 +942,10 @@ async function fwWrite(){const f=fwSelected();if(!f)return;if(!('showDirectoryPi
   let isBoot=true;try{await dir.getFileHandle('INFO_UF2.TXT')}catch(e){isBoot=false}
   if(!isBoot&&!(LOG&&LOG.demo)&&!await confirmDlg('書き込み先の確認','「'+dir.name+'」は XIAO の書き込みモードのドライブではないようです（INFO_UF2.TXT がありません）。このまま書き込みますか？','書き込む'))return;
   try{const name=f.file;const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(data);try{await w.close()}catch(e){}
-    $('fwMsg').textContent='書き込みました（'+Math.round(data.length/1024)+' KB）。キーボードが自動で再起動します。'+(LOG&&!LOG.demo?'再起動後、必要ならログポートに接続し直してください。':'')}
+    $('fwMsg').textContent='書き込みました（'+Math.round(data.length/1024)+' KB）。キーボードが自動で再起動します。'+(LOG&&!LOG.demo?'再起動後、「キーボードに接続」で接続し直してください。':'')}
   catch(e){$('fwMsg').textContent='書き込みの最後にドライブが外れた場合は正常です（キーボードが再起動します）。それ以外のエラー: '+e.message}}
 async function fwSave(){const f=fwSelected();if(!f||f.local)return;try{const d=await fwBytes(f);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d]));a.download=f.file;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);$('fwMsg').textContent=f.file+' を保存しました。書き込みモードのドライブにコピーしてください。'}catch(e){$('fwMsg').textContent=e.message}}
-async function introFw(){const L=await fwLatest();const el=$('introFw');if(!L){el.textContent='';return}const pick=k=>L.files.find(f=>f.key===k);const ls=['left','right','left-btinfo'].map(pick).filter(Boolean);
+async function introFw(){const L=await fwLatest();const el=$('introFw');if(!L){el.textContent='';return}const pick=k=>L.files.find(f=>f.key===k);const ls=['left','right'].map(pick).filter(Boolean);
   el.innerHTML='最新ファームウェア（'+esc(L.short)+'・'+esc(fwDate(L.published))+'）: '+ls.map(f=>'<a href="../../firmware/'+esc(f.file)+'" download="'+esc(f.file)+'">'+esc(f.label)+'</a>').join(' ／ ')+'<br>書き込み方: XIAO を書き込みモード（リセットボタンを素早く2回）にして、ファイルをドライブにコピーします。接続後の「ファーム更新」からも更新できます。'}
 
 /* ================= デモ ================= */
