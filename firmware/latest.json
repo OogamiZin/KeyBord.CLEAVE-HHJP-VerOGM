@@ -1,25 +1,16 @@
 {
- "commit": "f4340554d2730c316aa703772655128a209e7fc2",
- "short": "f434055",
- "published": "2026-11-28T11:43:07Z",
+ "commit": "9d7d8a26e480d3f02b726ee6b9361884772fb97b",
+ "short": "9d7d8a2",
+ "published": "2026-11-30T12:36:27Z",
  "files": [
   {
    "key": "left",
    "file": "cleave_hhjp-left.uf2",
-   "label": "左手（通常・ZMK Studio対応）",
+   "label": "左手（ZMK Studio・管理ポート対応）",
    "side": "left",
-   "size": 488960,
-   "sha256": "76274c8bb559dc14ae909bf25ec9f3db50ea67095d3ade05bdf8dd785e86fd89",
+   "size": 493056,
+   "sha256": "0c15d0f6b6d6707ffb2fb82930ebfdad76c8845d8a53a3d6146682605de734d3",
    "source": "cleave_hhjp_left rgbled_adapter-seeeduino_xiao_ble-zmk.uf2"
-  },
-  {
-   "key": "left-btinfo",
-   "file": "cleave_hhjp-left-btinfo.uf2",
-   "label": "左手（BT確認・レイヤ監視用・ZMK Studio対応）",
-   "side": "left",
-   "size": 621568,
-   "sha256": "d9fa768c7bb7c147970cd623817ac7c52f5991f7ff1373cff1a14389f448ba3f",
-   "source": "cleave_hhjp_left-btinfo.uf2"
   },
   {
    "key": "right",
@@ -44,8 +35,8 @@
    "file": "cleave_hhjp-left-nosd.uf2",
    "label": "左手（SoftDeviceなし・RMKから戻す用）",
    "side": "left",
-   "size": 488960,
-   "sha256": "51a259a0c6aa6fb9d8c86e38a68c0d660ffbf62aeae9bbf413d00e288b82720e",
+   "size": 493056,
+   "sha256": "e98fcce2c8e044194c64bcf8e7cc031a1a411aa6da9168f80f978ce8b5f49f8a",
    "source": "cleave_hhjp_left-nosd.uf2"
   },
   {
