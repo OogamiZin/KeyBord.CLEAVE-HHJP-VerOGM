@@ -1,22 +1,17 @@
 # Copyright (c) 2025
 # SPDX-License-Identifier: MIT
 
-config CLEAVE_BT_PROFILE_DUMP
-    bool "Print Bluetooth profile / bond info to the console"
-    depends on ZMK_BLE
+config CLEAVE_MGMT
+    bool "CLEAVE HHJP management port (BT profiles, layer monitor, version)"
+    depends on ZMK_BLE && UART_INTERRUPT_DRIVEN
+    depends on $(dt_chosen_enabled,cleave,mgmt-uart)
     help
-      Prints the BT profile slots, bonded peers and the keyboard's own
-      address to the console (use with the zmk-usb-logging snippet).
-      Lines start with "BTPROF|" so tools/bt-profiles can parse them.
+      Adds a dedicated USB serial port used by tools/bt-profiles to show
+      and clear Bluetooth profiles, follow the active layer, report the
+      firmware version and enter the UF2 bootloader. Enable it with the
+      cleave-mgmt snippet. ZMK debug logging is not used.
 
-config CLEAVE_BT_PROFILE_DUMP_INTERVAL_SEC
-    int "Interval between dumps in seconds"
+config CLEAVE_MGMT_INTERVAL_SEC
+    int "Interval between status reports while the port is open (seconds)"
     default 10
-    depends on CLEAVE_BT_PROFILE_DUMP
-
-config CLEAVE_BT_PROFILE_CONTROL
-    bool "Accept BT profile commands (unpair etc.) from the console UART"
-    depends on CLEAVE_BT_PROFILE_DUMP && UART_INTERRUPT_DRIVEN
-    help
-      Reads lines such as "BTCMD clear 2" from the console (zephyr,console)
-      so tools/bt-profiles can unpair profiles. Diagnostic builds only.
+    depends on CLEAVE_MGMT

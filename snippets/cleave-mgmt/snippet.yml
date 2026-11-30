@@ -1,0 +1,6 @@
+# CLEAVE HHJP 管理用ポート（BTプロファイルの確認・解除、レイヤ監視、版の確認）
+# USB に管理専用のシリアルポートを1つ追加する。ZMK のデバッグログは使わない。
+name: cleave-mgmt
+append:
+  EXTRA_DTC_OVERLAY_FILE: cleave-mgmt.overlay
+  EXTRA_CONF_FILE: cleave-mgmt.conf

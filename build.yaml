@@ -3,26 +3,20 @@
 
 ---
 include:
+  # 左手: ZMK Studio 用と管理用（BT・レイヤ監視・版の確認）の2つのシリアルポートを持つ
   - board: seeeduino_xiao_ble
     shield: cleave_hhjp_left rgbled_adapter
-    snippet: studio-rpc-usb-uart
+    cmake-args: -DSNIPPET="studio-rpc-usb-uart;cleave-mgmt"
   - board: seeeduino_xiao_ble
     shield: cleave_hhjp_right rgbled_adapter
   - board: seeeduino_xiao_ble
     shield: settings_reset
 
-  # --- BTプロファイル確認・管理用（左手のみ）---
-  # ZMK Studio用とUSBログ（BT管理）用の2つのシリアルポートを持つ
-  - board: seeeduino_xiao_ble
-    shield: cleave_hhjp_left rgbled_adapter
-    cmake-args: -DSNIPPET="studio-rpc-usb-uart;zmk-usb-logging" -DCONFIG_CLEAVE_BT_PROFILE_DUMP=y -DCONFIG_CLEAVE_BT_PROFILE_CONTROL=y
-    artifact-name: cleave_hhjp_left-btinfo
-
   # --- SoftDevice なし（nosd）版 ---
   # RMK を一度書き込んだ XIAO に ZMK を戻すときはこちらを使う
   - board: seeeduino_xiao_ble
     shield: cleave_hhjp_left rgbled_adapter
-    cmake-args: -DSNIPPET="studio-rpc-usb-uart;nrf52840-nosd"
+    cmake-args: -DSNIPPET="studio-rpc-usb-uart;nrf52840-nosd;cleave-mgmt"
     artifact-name: cleave_hhjp_left-nosd
   - board: seeeduino_xiao_ble
     shield: cleave_hhjp_right rgbled_adapter

@@ -13,11 +13,10 @@ import shutil
 import sys
 
 LABELS = [
-    (r"^cleave_hhjp_left-btinfo$", "left-btinfo", "左手（BT確認・レイヤ監視用・ZMK Studio対応）", "left"),
     (r"^cleave_hhjp_left-nosd$", "left-nosd", "左手（SoftDeviceなし・RMKから戻す用）", "left"),
     (r"^cleave_hhjp_right-nosd$", "right-nosd", "右手（SoftDeviceなし・RMKから戻す用）", "right"),
     (r"^settings_reset-nosd$", "reset-nosd", "設定リセット（SoftDeviceなし）", "any"),
-    (r"^cleave_hhjp_left[ _]rgbled_adapter-", "left", "左手（通常・ZMK Studio対応）", "left"),
+    (r"^cleave_hhjp_left[ _]rgbled_adapter-", "left", "左手（ZMK Studio・管理ポート対応）", "left"),
     (r"^cleave_hhjp_right[ _]rgbled_adapter-", "right", "右手（通常）", "right"),
     (r"^settings_reset-", "reset", "設定リセット（ペアリング・保存設定を全消去）", "any"),
 ]
@@ -50,7 +49,7 @@ def main(src, dst, sha):
     for name in os.listdir(dst):
         if name.endswith(".uf2") and name not in keep:
             os.remove(os.path.join(dst, name))
-    order = ["left", "left-btinfo", "right", "reset", "left-nosd", "right-nosd", "reset-nosd"]
+    order = ["left", "right", "reset", "left-nosd", "right-nosd", "reset-nosd"]
     files.sort(key=lambda f: order.index(f["key"]) if f["key"] in order else 99)
     meta = {
         "commit": sha,

@@ -1,0 +1,11 @@
+/ {
+    chosen {
+        cleave,mgmt-uart = &cleave_mgmt_uart;
+    };
+};
+
+&zephyr_udc0 {
+    cleave_mgmt_uart: cleave_mgmt_uart {
+        compatible = "zephyr,cdc-acm-uart";
+    };
+};

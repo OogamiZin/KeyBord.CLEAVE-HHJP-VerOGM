@@ -12,6 +12,7 @@ on:
       - 'CMakeLists.txt'
       - 'zephyr/**'
       - '.github/scripts/**'
+      - 'snippets/**'
   pull_request:
     paths:
       - 'config/**'
@@ -22,6 +23,7 @@ on:
       - 'CMakeLists.txt'
       - 'zephyr/**'
       - '.github/scripts/**'
+      - 'snippets/**'
 
 jobs:
   build:
